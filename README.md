@@ -12,10 +12,10 @@
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
   <a href="mailto:deepaksah.vision@gmail.com">
-    <img src="https://img.shields.io/badge/Email-deepaksah.vision%40gmail.com-0F172A?style=for-the-badge&logo=gmail&logoColor=34D399" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&logo=gmail&logoColor=34D399" alt="Email" />
   </a>
   <a href="https://minsos.net/" target="_blank">
-    <img src="https://img.shields.io/badge/Shipped_Work-MINSOS_Health-10B981?style=for-the-badge&logo=googleplay&logoColor=white" alt="MINSOS Healthcare Platform" />
+    <img src="https://img.shields.io/badge/MINSOS_Health-10B981?style=for-the-badge&logo=googleplay&logoColor=white" alt="MINSOS Healthcare Platform" />
   </a>
 </div>
 
