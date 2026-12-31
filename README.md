@@ -145,6 +145,18 @@ I'm a **Full-Stack Developer** based in **Noida, India** with production experie
 
 <br/>
 
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/deepaksah11/deepaksah11/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/deepaksah11/deepaksah11/output/github-contribution-grid-snake.svg" />
+    <img alt="Animated GitHub contribution grid snake" src="https://raw.githubusercontent.com/deepaksah11/deepaksah11/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</div>
+
+<p align="center"><sub>Contribution snake auto-generated every 12 hours via GitHub Actions.</sub></p>
+
+<br/>
+
 ## Certifications & Education
 
 - 📜 **Full Stack Web Development (Delta)** — Apna College *(July 2025)* · [View Certificate](https://github.com/deepaksah11/certification/blob/main/Full_Stack_development.pdf)
