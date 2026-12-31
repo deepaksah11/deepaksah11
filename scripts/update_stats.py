@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate assets/codebase-stats.svg from GitHub GraphQL API stats."""
+"""Generate animated assets/codebase-stats.svg from GitHub GraphQL API stats."""
 
 from __future__ import annotations
 
@@ -107,7 +107,6 @@ def render_svg(data: dict) -> str:
     if other_bytes > 0:
         items.append(("Other", other_bytes, "#64748B"))
 
-    # Stacked horizontal bar (width = 432 px inside left card)
     bar_x = 34
     bar_y = 92
     bar_w = 432
@@ -123,7 +122,6 @@ def render_svg(data: dict) -> str:
         )
         cur_x += seg_w
 
-    # Two-column legend below bar
     legend_svg = []
     for idx, (name, size, color) in enumerate(items):
         col = idx % 2
@@ -132,13 +130,15 @@ def render_svg(data: dict) -> str:
         ly = 132 + row * 28
         pct = (size / total_bytes) * 100
         safe_name = html.escape(name)
+        delay = f"{0.15 + idx * 0.08:.2f}s"
         legend_svg.append(
+            f'<g style="opacity:0;animation:fadeUp 0.45s ease-out {delay} forwards;">'
             f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{color}"/>'
             f'<text x="{lx + 18}" y="{ly}" fill="#E2E8F0" font-size="12.5" font-weight="500" class="sans">{safe_name}</text>'
             f'<text x="{lx + 196}" y="{ly}" text-anchor="end" fill="#94A3B8" font-size="12" class="mono">{pct:.1f}%</text>'
+            f'</g>'
         )
 
-    # Compact 12-week mini pulse sparkline inside right card bottom? Actually 4 crisp tiles look cleaner!
     tiles = [
         ("ORIGINAL PUBLIC REPOS", str(repo_count), "#38BDF8"),
         ("CONTRIBUTIONS (12M)", str(total_contribs), "#34D399"),
@@ -151,9 +151,10 @@ def render_svg(data: dict) -> str:
         row = idx // 2
         tx = 516 + col * 181
         ty = 64 + row * 72
+        delay = f"{idx * 0.55:.2f}s"
         tiles_svg.append(
             f'<rect x="{tx}" y="{ty}" width="169" height="60" rx="10" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>'
-            f'<rect x="{tx}" y="{ty + 14}" width="3.5" height="32" rx="1.75" fill="{accent}"/>'
+            f'<rect x="{tx}" y="{ty + 14}" width="3.5" height="32" rx="1.75" fill="{accent}" style="animation:accentGlow 2.8s ease-in-out {delay} infinite;"/>'
             f'<text x="{tx + 16}" y="{ty + 27}" fill="#F8FAFC" font-size="22" font-weight="700" class="sans">{html.escape(val)}</text>'
             f'<text x="{tx + 16}" y="{ty + 45}" fill="#94A3B8" font-size="9.5" font-weight="600" letter-spacing="0.5" class="mono">{html.escape(label)}</text>'
         )
@@ -164,6 +165,11 @@ def render_svg(data: dict) -> str:
       <stop offset="0%" stop-color="#0B1120"/>
       <stop offset="100%" stop-color="#0F172A"/>
     </linearGradient>
+    <linearGradient id="barShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="sclip">
       <rect x="1" y="1" width="898" height="218" rx="14" ry="14"/>
     </clipPath>
@@ -173,6 +179,37 @@ def render_svg(data: dict) -> str:
     <style>
       .sans {{ font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }}
       .mono {{ font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
+      @keyframes growBar {{
+        0% {{ transform: scaleX(0); }}
+        100% {{ transform: scaleX(1); }}
+      }}
+      @keyframes shineMove {{
+        0% {{ transform: translateX(-140px); }}
+        65%, 100% {{ transform: translateX(520px); }}
+      }}
+      @keyframes accentGlow {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.4; }}
+      }}
+      @keyframes livePulse {{
+        0%, 100% {{ opacity: 1; transform: scale(1); }}
+        50% {{ opacity: 0.45; transform: scale(0.8); }}
+      }}
+      @keyframes fadeUp {{
+        0% {{ opacity: 0; transform: translateY(5px); }}
+        100% {{ opacity: 1; transform: translateY(0); }}
+      }}
+      .bar-grow {{
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: growBar 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }}
+      .shine {{ animation: shineMove 4.2s ease-in-out infinite; }}
+      .live-dot {{
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: livePulse 2s ease-in-out infinite;
+      }}
     </style>
   </defs>
 
@@ -183,10 +220,13 @@ def render_svg(data: dict) -> str:
     <text x="34" y="39" fill="#38BDF8" font-size="11" font-weight="600" letter-spacing="1.4" class="mono">CODEBASE DISTRIBUTION</text>
     <text x="34" y="64" fill="#F8FAFC" font-size="18" font-weight="700" class="sans">Languages Across Public Repos</text>
 
-    <!-- Stacked progress bar -->
+    <!-- Animated stacked progress bar + shimmer -->
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" fill="#1E293B"/>
     <g clip-path="url(#barClip)">
-      {''.join(segments)}
+      <g class="bar-grow">
+        {''.join(segments)}
+      </g>
+      <rect x="{bar_x}" y="{bar_y}" width="110" height="{bar_h}" fill="url(#barShine)" class="shine"/>
     </g>
 
     <!-- Legend -->
@@ -195,8 +235,10 @@ def render_svg(data: dict) -> str:
     <!-- Vertical divider -->
     <line x1="490" y1="26" x2="490" y2="194" stroke="#1E293B" stroke-width="1"/>
 
-    <!-- Right panel header -->
+    <!-- Right panel header with pulsing live dot -->
     <text x="516" y="39" fill="#34D399" font-size="11" font-weight="600" letter-spacing="1.4" class="mono">ENGINEERING SNAPSHOT</text>
+    <circle cx="852" cy="35" r="3.8" fill="#34D399" class="live-dot"/>
+    <text x="842" y="38.5" text-anchor="end" fill="#64748B" font-size="9" font-weight="600" letter-spacing="0.8" class="mono">LIVE</text>
 
     <!-- Stat tiles -->
     {''.join(tiles_svg)}
