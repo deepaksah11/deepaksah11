@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Deepak Sah developer profile JSON terminal">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <clipPath id="termClip">
+      <rect x="1" y="1" width="898" height="298" rx="14" ry="14"/>
+    </clipPath>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 13px; }
+      .title { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 11.5px; }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      .cursor { animation: blink 1.1s step-end infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#termClip)">
+    <rect x="0" y="0" width="900" height="300" fill="url(#termBg)"/>
+    <!-- Title bar -->
+    <rect x="0" y="0" width="900" height="36" fill="#161E31"/>
+    <line x1="0" y1="36" x2="900" y2="36" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="22" cy="18" r="5.5" fill="#F87171"/>
+    <circle cx="41" cy="18" r="5.5" fill="#FBBF24"/>
+    <circle cx="60" cy="18" r="5.5" fill="#34D399"/>
+    <text x="450" y="22" text-anchor="middle" fill="#94A3B8" class="title">deepak@dev — zsh — ~/profile.json</text>
+
+    <!-- Line numbers gutter -->
+    <rect x="0" y="36" width="46" height="264" fill="#0D1526"/>
+    <line x1="46" y1="36" x2="46" y2="300" stroke="#1E293B" stroke-width="1"/>
+    <g fill="#475569" class="mono" font-size="11.5" text-anchor="end">
+      <text x="34" y="64">1</text>
+      <text x="34" y="88">2</text>
+      <text x="34" y="112">3</text>
+      <text x="34" y="136">4</text>
+      <text x="34" y="160">5</text>
+      <text x="34" y="184">6</text>
+      <text x="34" y="208">7</text>
+      <text x="34" y="232">8</text>
+      <text x="34" y="256">9</text>
+      <text x="34" y="280">10</text>
+    </g>
+
+    <!-- Command prompt line -->
+    <text x="64" y="64" class="mono">
+      <tspan fill="#34D399">$</tspan>
+      <tspan fill="#E2E8F0"> cat </tspan>
+      <tspan fill="#7DD3FC">profile.json</tspan>
+    </text>
+
+    <!-- JSON body -->
+    <text x="64" y="88" class="mono"><tspan fill="#94A3B8">{</tspan></text>
+
+    <text x="86" y="112" class="mono">
+      <tspan fill="#38BDF8">"role"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#A7F3D0">"Full-Stack Developer (Backend &amp; Web/Mobile)"</tspan><tspan fill="#94A3B8">,</tspan>
+    </text>
+
+    <text x="86" y="136" class="mono">
+      <tspan fill="#38BDF8">"recent_exp"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#A7F3D0">"Backend Developer Intern @ YatraB2B — MINSOS Healthcare (Jun–Nov 2026)"</tspan><tspan fill="#94A3B8">,</tspan>
+    </text>
+
+    <text x="86" y="160" class="mono">
+      <tspan fill="#38BDF8">"core_stack"</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#FDE68A">"TypeScript"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"Node.js"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"React / Next.js"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"Java"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#FDE68A">"Spring Boot"</tspan><tspan fill="#94A3B8">],</tspan>
+    </text>
+
+    <text x="86" y="184" class="mono">
+      <tspan fill="#38BDF8">"databases"</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#C4B5FD">"PostgreSQL"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#C4B5FD">"MySQL"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#C4B5FD">"MongoDB"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#C4B5FD">"Supabase"</tspan><tspan fill="#94A3B8">],</tspan>
+    </text>
+
+    <text x="86" y="208" class="mono">
+      <tspan fill="#38BDF8">"strengths"</tspan><tspan fill="#94A3B8">: [</tspan><tspan fill="#A7F3D0">"REST APIs"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#A7F3D0">"JWT / OAuth2 / RBAC"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#A7F3D0">"Microservices"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#A7F3D0">"Payments"</tspan><tspan fill="#94A3B8">],</tspan>
+    </text>
+
+    <text x="86" y="232" class="mono">
+      <tspan fill="#38BDF8">"education"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#FDE68A">"BCA, Global Institute of Information Technology (CCSU, 2023–2026)"</tspan>
+    </text>
+
+    <text x="64" y="256" class="mono"><tspan fill="#94A3B8">}</tspan></text>
+
+    <text x="64" y="280" class="mono">
+      <tspan fill="#34D399">$</tspan>
+      <tspan fill="#38BDF8" class="cursor"> ▊</tspan>
+    </text>
+  </g>
+
+  <rect x="1" y="1" width="898" height="298" rx="14" ry="14" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+</svg>

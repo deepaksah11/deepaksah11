@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 84" width="900" height="84" role="img" aria-label="Footer - Let's build reliable software together">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="fline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="75%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="fclip">
+      <rect x="1" y="1" width="898" height="82" rx="14" ry="14"/>
+    </clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#fclip)">
+    <rect x="0" y="0" width="900" height="84" fill="url(#fbg)"/>
+    <rect x="0" y="0" width="900" height="2.5" fill="url(#fline)"/>
+    <text x="450" y="37" text-anchor="middle" fill="#F1F5F9" font-size="14.5" font-weight="600" class="sans">Let&#39;s build reliable, scalable software together.</text>
+    <text x="450" y="59" text-anchor="middle" fill="#94A3B8" font-size="11.5" class="mono">deepaksah.vision@gmail.com  ·  Noida, India  ·  github.com/deepaksah11</text>
+  </g>
+  <rect x="1" y="1" width="898" height="82" rx="14" ry="14" fill="none" stroke="#1E293B" stroke-width="1"/>
+</svg>
